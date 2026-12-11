@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basem ELSokary | Backend Developer</title>
+<meta name="description" content="Basem ELSokary - مطور خلفي (Backend Developer) ومتخصص نظم معلومات مع اهتمام بالأمن السيبراني.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="fx.js"></script>
+<script>
+try { render(); } catch (e) {
+  const miss = [typeof DEFAULT === 'undefined' && 'data.js', typeof render === 'undefined' && 'app.js'].filter(Boolean);
+  document.getElementById('app').innerHTML = '<p style="color:#fff;padding:40px;font:16px Cairo,sans-serif;text-align:center">تعذّر تحميل الموقع' + (miss.length ? ' — ملفات ناقصة: ' + miss.join(' ، ') : '') + '<br><small style="color:#999;direction:ltr;display:block;margin-top:10px">' + e + '</small></p>';
+}
+</script>
+</body>
+</html>
