@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basem ELSokary | Backend Developer</title>
+<meta name="description" content="Basem ELSokary - مطور خلفي (Backend Developer) ومتخصص نظم معلومات.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="data.js"></script>
+<script>
+const d = DEFAULT, c = d.contact;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
+const url = u => /^(https?:|mailto:|tel:)/i.test(u) ? u : '#';
+const chips = a => `<div class="chips">${a.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div>`;
+const sk = d.skills.map(s => `<div class="card"><h3>${esc(s.title)}</h3>${chips(s.items)}</div>`).join('');
+const pr = d.projects.map(p => `
+  <article class="card proj">
+    ${p.banner ? `<div class="banner"><img src="${esc(p.banner)}" alt="${esc(p.title)}" loading="lazy" onerror="this.parentNode.style.display='none'"></div>` : ''}
+    <h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>${chips(p.tags)}
+    <div class="links">
+      ${p.github ? `<a class="btn" href="${esc(url(p.github))}" target="_blank" rel="noopener">GitHub</a>` : ''}
+      ${p.demo ? `<a class="btn gold" href="${esc(url(p.demo))}" target="_blank" rel="noopener">عرض مباشر</a>` : ''}
+    </div>
+  </article>`).join('') || '<div class="empty">المشاريع قيد التجهيز.</div>';
+const ct = [['☎','رقم الهاتف',c.phone,'tel:'+c.phone,0],['✉','البريد الإلكتروني',c.email,'mailto:'+c.email,0],['in','لينكد إن',c.linkedinLabel,c.linkedin,1],['</>','جيت هب',c.githubLabel,c.github,1]]
+  .map(([ic,lb,v,h,t]) => `<a class="card c" href="${esc(url(h))}"${t ? ' target="_blank" rel="noopener"' : ''}><span class="ic">${ic}</span><div><small>${lb}</small><strong class="ltr">${esc(v)}</strong></div></a>`).join('');
+document.getElementById('app').innerHTML = `
+<header><div class="bar">
+  <a href="#top" class="logo">${esc(d.name.split(' ')[0])} <b>${esc(d.name.split(' ').slice(1).join(' '))}</b></a>
+  <nav><a href="#top">الرئيسية</a><a href="#skills">المهارات</a><a href="#projects">المشاريع</a><a href="#contact">التواصل</a></nav>
+  <a href="#contact" class="btn gold">تواصل معي</a>
+</div></header>
+<section class="hero" id="top"><div>
+  <div class="avatar"><img src="profile.jpg.jpeg" alt="${esc(d.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><b aria-hidden="true">BS</b></div>
+  <h1>${esc(d.name)}</h1><p class="role">${esc(d.role)}</p><p class="bio">${esc(d.bio)}</p>
+  <div class="cta">
+    <a class="btn gold" href="#contact">تواصل مباشر</a>
+    <a class="btn" href="${esc(url(c.github))}" target="_blank" rel="noopener">حساب GitHub</a>
+    <a class="btn" href="${esc(url(c.linkedin))}" target="_blank" rel="noopener">حساب LinkedIn</a>
+  </div>
+</div></section>
+<section class="s" id="skills"><h2>المهارات والخبرات التقنية</h2><div class="rule"></div><div class="grid">${sk}</div></section>
+<section class="s" id="projects"><h2>معرض المشاريع</h2><div class="rule"></div><div class="grid">${pr}</div></section>
+<section class="s" id="contact"><h2>تواصل معي</h2><div class="rule"></div><p class="sub">يسعدني تواصلك لمناقشة الفرص والمشاريع</p><div class="grid contact">${ct}</div></section>
+<footer>${esc(d.footer)}</footer>`;
+</script>
+</body>
+</html>
