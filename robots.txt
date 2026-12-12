@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://basem-elsokary.github.io/sitemap.xml
